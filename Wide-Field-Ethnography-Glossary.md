@@ -22,7 +22,7 @@ Going forward from this version, several documents are expected to make use of t
 
 
 ## 3.	Domain Terms
-**Wide-Field Ethnography** A new approach for studying large-scale Physical-Cyber-Social Systems through the collection and analysis of multiple streams of extensive, multimodal datasets.  
+**Wide-Field Ethnography** A new approach for studying large-scale Physical-Cyber-Social Systems through the collection and analysis of multiple streams of extensive, multimodal datasets. For more information, see the <a href="http://depts.washington.edu/citw/wordpress/?page_id=55">Wide-Field Ethnography website</a>. 
 
 **WFE Data Type** The form of a single data stream collected as part of WFE research _(e.g. Video, Audio, Text)_.  
 
