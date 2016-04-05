@@ -5,3 +5,23 @@ The mechanism for granting temporary access is called generating a signed URL.  
 
 Access Control Lists for Node
 You may find this Node.js library useful as you create the security layer within your application.  The library provides methods to manage users, roles, and permissions.  It is backed by MongoDB, which is your stated NoSQL database of choice.
+
+Video/Audio Storage & Retrieval
+Video/Audio File Storage
+Video’s (or any other file) should be stored in S3.  After your web application uploads these files to s3, it can trigger subsequent processing.  An alternative that you may want to consider is allowing S3 to automatically write messages to SQS (our queueing technology).  Applications can subscribe to the queue to asynchronously complete processes using the data uploaded to S3.  An advantage of using this method is that your users won’t have to wait for the downstream processes to complete and your application will scale better as it takes advantage of asynchronous processing.
+
+Regardless of how you trigger subsequent processing on the files uploaded to S3, here are a few recommendations that you may wish to consider:
+You may want to consider transcoding your video files to other formats using the Amazon Elastic Transcoder Service
+Sending metadata to Amazon CloudSearch which a managed service that will allow you to index and search the metadata that you collect as you upload and annotate video, audio, or any other files that are to be stored for your application
+Using Amazon SES (Simple Email Service) to notify collaborators that files have been uploaded
+
+Search & Retrieval
+As your users annotate the files stored in S3, the metadata that they create should be stored in a database such as MongoDB, DynamoDB or RDS and then uploaded to CloudSearch for indexing.  Your application can then use CloudSearch (or the data maintained in MongoDB, DynamoDB or RDS) to search the metadata and return the key to the file stored in S3.  Once the key is identified, then a signed URL can be created to allow the file to be retrieved from S3.
+
+Simplified Hosting of Node.js
+AWS Elastic Beanstalk is a service for deploying and scaling web applications and services developed in several languages, including Node.js.  To use this service, you upload your code and Elastic Beanstalk handles the deployment, from capacity planning, load balancing, auto-scaling to application health monitoring.  At the same time, you have full control over the AWS resources and can access the underlying resources at any time.  
+
+There is no additional cost for using this service.  You only pay for the AWS resources required to host and run your application.
+
+Machine Learning Solutions For Video Analysis
+I’m in the process of gathering this information, and I don’t want you to  wait any longer for the information above, so I’ll have to get back to you soon.
