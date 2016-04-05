@@ -1,3 +1,11 @@
+Authentication & Authorization
+AWS
+IAM is used to secure your AWS account and controls who (or what applications) can call AWS services to manage your AWS infrastructure.  You can think of IAM as providing the keys to your datacenter.  The only people who should have access to your datacenter are those who need to control or operate the AWS in your virtual data center.  As your end-users are interested in using your application, not controlling your virtual data center, they do not need their own IAM accounts.  
+
+As you’ve discovered, it is possible to federate access to IAM so that you can use your own directory.  The IAM Federation feature is intended to be used to allow users to access AWS resources, as discussed in the previous paragraph, not to provide authentication and authorization for hosted applications.
+
+In the next section, we’ll discuss how the user can access files in S3 (which are secured by IAM).  
+
 Application
 Your applications security should control who can access your application (authentication) and what they can do once they have access (authorization).   If an application user requires access to an AWS resource, such as a video stored in S3, then they can be given a temporary key to access only the requested file and only for a certain period of time.  Your application will determine what files (and how long) the user can access and then ask IAM for a temporary key to access the file.  This will all be done by your application, so the user will have no direct interaction with AWS services.
 
