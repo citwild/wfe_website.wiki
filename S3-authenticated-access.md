@@ -1,0 +1,7 @@
+Application
+Your applications security should control who can access your application (authentication) and what they can do once they have access (authorization).   If an application user requires access to an AWS resource, such as a video stored in S3, then they can be given a temporary key to access only the requested file and only for a certain period of time.  Your application will determine what files (and how long) the user can access and then ask IAM for a temporary key to access the file.  This will all be done by your application, so the user will have no direct interaction with AWS services.
+
+The mechanism for granting temporary access is called generating a signed URL.  Your web server ec2 instance should be launched with with an IAM role that has read access to the buckets.  The application will then call the API that generates a signed URL which will grant read access to the desired file.  For more information about how to use the API, please see this link.
+
+Access Control Lists for Node
+You may find this Node.js library useful as you create the security layer within your application.  The library provides methods to manage users, roles, and permissions.  It is backed by MongoDB, which is your stated NoSQL database of choice.
